@@ -32,6 +32,8 @@
     <string name="gs_navmesh_threads_summary">Nombre de threads d’arrière-plan utilisés pour mettre à jour le NavMesh. Réglable de 1 à 8 ; valeur par défaut : 1.</string>
     <string name="gs_physics_threads_title">Threads de physique en arrière-plan</string>
     <string name="gs_physics_threads_summary">Nombre de threads d’arrière-plan utilisés pour les mises à jour de la physique. Réglable de 1 à 8 ; valeur par défaut : 1.</string>
+    <string name="gs_actor_processing_levels_title">Niveaux de traitement des acteurs</string>
+    <string name="gs_actor_processing_levels_summary">Comme dans Oblivion : les acteurs immobiles ne sont pas simulés, et les acteurs en mouvement à plus d\'une demi-cellule ne le sont qu\'un pas de physique sur deux. Fait gagner du temps dans les villes animées.</string>
     <string name="gs_preload_threads_title">Threads de préchargement en arrière-plan</string>
     <string name="gs_preload_threads_summary">Nombre de threads d’arrière-plan utilisés pour le préchargement. OpenMW 0.51 recommande 2 à 3 threads sur les systèmes multicœurs ; 4 ou plus ne sont pas recommandés.</string>
     <string name="l10n_gs_bug_fixes_miscellaneous_title">Divers</string>

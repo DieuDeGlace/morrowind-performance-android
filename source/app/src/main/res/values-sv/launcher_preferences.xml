@@ -32,6 +32,8 @@
     <string name="gs_navmesh_threads_summary">Antal bakgrundstrådar som uppdaterar NavMesh. Kan ställas från 1 till 8; standard är 1.</string>
     <string name="gs_physics_threads_title">Fysiktrådar i bakgrunden</string>
     <string name="gs_physics_threads_summary">Antal bakgrundstrådar som används för fysikuppdateringar. Kan ställas från 1 till 8; standard är 1.</string>
+    <string name="gs_actor_processing_levels_title">Bearbetningsnivåer för aktörer</string>
+    <string name="gs_actor_processing_levels_summary">Som i Oblivion: stillastående aktörer simuleras inte, och rörliga aktörer mer än en halv cell bort simuleras varannat fysiksteg. Sparar tid i livliga städer.</string>
     <string name="gs_preload_threads_title">Förinläsningstrådar i bakgrunden</string>
     <string name="gs_preload_threads_summary">Antal bakgrundstrådar för förinläsning. OpenMW 0.51 rekommenderar 2–3 på flerkärniga system; 4 eller fler rekommenderas inte.</string>
     <string name="l10n_gs_bug_fixes_miscellaneous_title">Diverse</string>

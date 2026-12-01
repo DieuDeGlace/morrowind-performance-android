@@ -32,6 +32,8 @@
     <string name="gs_navmesh_threads_summary">Количество фоновых потоков для обновления NavMesh. От 1 до 8; по умолчанию 1.</string>
     <string name="gs_physics_threads_title">Фоновые потоки физики</string>
     <string name="gs_physics_threads_summary">Количество фоновых потоков для обновления физики. От 1 до 8; по умолчанию 1.</string>
+    <string name="gs_actor_processing_levels_title">Уровни обработки персонажей</string>
+    <string name="gs_actor_processing_levels_summary">Как в Oblivion: стоящие персонажи не симулируются, а движущиеся дальше половины ячейки — через шаг физики. Экономит время в людных городах.</string>
     <string name="gs_preload_threads_title">Фоновые потоки предзагрузки</string>
     <string name="gs_preload_threads_summary">Количество фоновых потоков предварительной загрузки. OpenMW 0.51 рекомендует 2–3 на многоядерных системах; 4 и более не рекомендуются.</string>
     <string name="l10n_gs_bug_fixes_miscellaneous_title">Разное</string>

@@ -2531,6 +2531,7 @@ class MainActivity : AppCompatActivity() {
                         "write to navmeshdb" to if(prefs.getBoolean("gs_write_navmesh", true)) "true" else "false",
                         "async nav mesh updater threads" to prefs.getString("gs_navmesh_threads", "1").toString(),
                         "async num threads" to prefs.getString("gs_physics_threads", "1").toString(),
+                        "actor processing levels" to if(prefs.getBoolean("gs_actor_processing_levels", true)) "true" else "false",
                         "preload num threads" to ((prefs.getString("gs_preload_threads", "2")
                             ?.toIntOrNull() ?: 2).coerceIn(1, 3)).toString()
 

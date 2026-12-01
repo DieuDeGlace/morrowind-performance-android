@@ -32,6 +32,8 @@
     <string name="gs_navmesh_threads_summary">Liczba wątków w tle aktualizujących NavMesh. Zakres od 1 do 8; domyślnie 1.</string>
     <string name="gs_physics_threads_title">Wątki fizyki w tle</string>
     <string name="gs_physics_threads_summary">Liczba wątków w tle używanych do aktualizacji fizyki. Zakres od 1 do 8; domyślnie 1.</string>
+    <string name="gs_actor_processing_levels_title">Poziomy przetwarzania postaci</string>
+    <string name="gs_actor_processing_levels_summary">Jak w Oblivionie: stojące postacie nie są symulowane, a poruszające się dalej niż pół komórki – co drugi krok fizyki. Oszczędza czas w zatłoczonych miastach.</string>
     <string name="gs_preload_threads_title">Wątki wstępnego wczytywania</string>
     <string name="gs_preload_threads_summary">Liczba wątków w tle używanych do wstępnego ładowania. OpenMW 0.51 zaleca 2–3 na systemach wielordzeniowych; 4 lub więcej nie jest zalecane.</string>
     <string name="l10n_gs_bug_fixes_miscellaneous_title">Różne</string>
