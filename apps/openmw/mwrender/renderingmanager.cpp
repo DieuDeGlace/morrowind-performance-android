@@ -146,8 +146,13 @@ namespace
 
         void setDoThreadUnsafeOps(bool doThreadUnsafeOps) { mDoThreadUnsafeOps = doThreadUnsafeOps; }
 
+        // The texture unit the ambient bounce grid samples its probes from. Set before the visitor
+        // is run, because this class cannot see the renderer that owns the reservation.
+        void setGlobalIlluminationTextureUnit(int unit) { mGlobalIlluminationTextureUnit = unit; }
+
     private:
         bool mDoThreadUnsafeOps = false;
+        int mGlobalIlluminationTextureUnit = -1;
     };
 
     unsigned int getIndoorShadowCastingMask()
@@ -1642,6 +1647,7 @@ namespace MWRender
                     configureAmbient(*MWMechanics::getPlayer().getCell()->getCell());
 
                 LightManagerUpdateVisitor visitor;
+                visitor.setGlobalIlluminationTextureUnit(mGlobalIlluminationTextureUnit);
                 bool lightManagersUpdated = false;
 
                 if (it->second == "max lights" || it->second == "clustered lighting"
