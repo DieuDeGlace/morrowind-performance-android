@@ -947,6 +947,8 @@ namespace Shader
             { "numViews", "1" },
             { "particle", "0" },
             { "particlePointLighting", "1" },
+            { "globalIllumination", "0" },
+            { "giProbeCount", "1" },
         };
     }
 }
