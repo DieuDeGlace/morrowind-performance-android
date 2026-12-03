@@ -135,7 +135,7 @@ namespace
                     Settings::shaders().mMaximumLightDistance, Settings::shaders().mLightFadeStart);
 
                 if (Settings::shaders().mGlobalIllumination)
-                    lm->enableGlobalIllumination(GISettings{}, mGlobalIlluminationTextureUnit);
+                    lm->enableGlobalIllumination(SceneUtil::GISettings{}, mGlobalIlluminationTextureUnit);
                 else
                     lm->disableGlobalIllumination();
 
@@ -265,7 +265,7 @@ namespace MWRender
         // The ambient bounce grid is off by default; turn it on now if the settings ask for it, so
         // its uniforms are part of the scene before the first frame is compiled.
         if (Settings::shaders().mGlobalIllumination)
-            sceneRoot->enableGlobalIllumination(GISettings{}, mGlobalIlluminationTextureUnit);
+            sceneRoot->enableGlobalIllumination(SceneUtil::GISettings{}, mGlobalIlluminationTextureUnit);
 
         sceneRoot->setLightingMask(Mask_Lighting);
         mSceneRoot = sceneRoot;
