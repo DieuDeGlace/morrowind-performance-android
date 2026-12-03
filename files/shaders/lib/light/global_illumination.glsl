@@ -27,9 +27,12 @@ uniform vec3 giCellSize;
 
 // Reads one texel from the centre of its cell, so neighbouring probes never blend together. The
 // texture is filtered with nearest-neighbour, so this always returns exactly one probe.
+// The count is turned into a float before dividing: some drivers reject a float divided by an
+// integer literal.
 vec3 giProbe(float index)
 {
-    return texture2D(giProbeTex, vec2((index + 0.5) / @giProbeCount, 0.5)).rgb * GI_TEXEL_SCALE;
+    float probeCount = @giProbeCount;
+    return texture2D(giProbeTex, vec2((index + 0.5) / probeCount, 0.5)).rgb * GI_TEXEL_SCALE;
 }
 
 vec3 sampleGlobalIllumination(vec3 viewPos)
