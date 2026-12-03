@@ -133,6 +133,11 @@ namespace
                 lm->processChangedSettings(Settings::shaders().mLightRadiusMultiplier,
                     Settings::shaders().mMaximumLightDistance, Settings::shaders().mLightFadeStart);
 
+                if (Settings::shaders().mGlobalIllumination)
+                    lm->enableGlobalIllumination(GISettings{}, mGlobalIlluminationTextureUnit);
+                else
+                    lm->disableGlobalIllumination();
+
                 return;
             }
             traverse(node);
@@ -249,6 +254,17 @@ namespace MWRender
 
         // Sync clustered lighting setting so it's more intuitive when viewed in the in-game setting panel
         Settings::shaders().mClusteredLighting.set(sceneRoot->getClusteredLighting());
+
+        // Reserve the texture unit the ambient bounce grid samples its probes from. Android's shader
+        // profile cannot index a uniform array at runtime, so the probes go to the shaders as a small
+        // texture instead; reserving here keeps the unit clear of every other global texture.
+        mGlobalIlluminationTextureUnit = mResourceSystem->getSceneManager()->getShaderManager().reserveGlobalTextureUnits(
+            Shader::ShaderManager::Slot::GlobalIlluminationProbes);
+
+        // The ambient bounce grid is off by default; turn it on now if the settings ask for it, so
+        // its uniforms are part of the scene before the first frame is compiled.
+        if (Settings::shaders().mGlobalIllumination)
+            sceneRoot->enableGlobalIllumination(GISettings{}, mGlobalIlluminationTextureUnit);
 
         sceneRoot->setLightingMask(Mask_Lighting);
         mSceneRoot = sceneRoot;
@@ -1628,7 +1644,7 @@ namespace MWRender
                 bool lightManagersUpdated = false;
 
                 if (it->second == "max lights" || it->second == "clustered lighting"
-                    || it->second == "particle point lighting")
+                    || it->second == "particle point lighting" || it->second == "global illumination")
                 {
                     mViewer->stopThreading();
 
