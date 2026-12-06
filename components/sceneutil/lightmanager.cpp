@@ -451,13 +451,10 @@ namespace SceneUtil
         defines["globalIllumination"] = mGlobalIllumination ? "1" : "0";
         // The shaders can only size the probe array from a literal, so the count is a define rather
         // than a uniform. It only changes when the feature is switched on, which recompiles shaders.
-        // Written with a decimal point: the shaders divide by it, and some drivers reject dividing a
-        // float by an integer literal.
-        const int probeCount = mGlobalIllumination
-            ? mGlobalIllumination->getSettings().mGridSize.x() * mGlobalIllumination->getSettings().mGridSize.y()
-                * mGlobalIllumination->getSettings().mGridSize.z()
-            : 1;
-        defines["giProbeCount"] = std::to_string(probeCount) + ".0";
+        defines["giProbeCount"] = mGlobalIllumination ? std::to_string(mGlobalIllumination->getSettings().mGridSize.x()
+            * mGlobalIllumination->getSettings().mGridSize.y() * mGlobalIllumination->getSettings().mGridSize.z()
+            * 3)
+                                                     : "1";
 
         return defines;
     }
@@ -513,7 +510,7 @@ namespace SceneUtil
         mCullCallback->reset();
     }
 
-    void LightManager::enableGlobalIllumination(const GISettings& settings, int probeTextureUnit)
+    void LightManager::enableGlobalIllumination(const GISettings& settings)
     {
         if (mGlobalIllumination && (mGlobalIllumination->getSettings().mGridSize == settings.mGridSize
                 && mGlobalIllumination->getSettings().mProbesPerFrame == settings.mProbesPerFrame))
@@ -524,7 +521,7 @@ namespace SceneUtil
         else
         {
             // The grid's uniform arrays are sized from the settings, so a changed size needs a new grid.
-            mGlobalIllumination = std::make_unique<GlobalIlluminationManager>(settings, probeTextureUnit);
+            mGlobalIllumination = std::make_unique<GlobalIlluminationManager>(settings);
         }
         // Force the cull callback to rebuild its per-camera state sets with the new uniforms.
         mCullCallback->reset();
