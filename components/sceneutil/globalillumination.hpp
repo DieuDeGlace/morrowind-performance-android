@@ -14,7 +14,6 @@
 namespace osg
 {
     class StateSet;
-    class Texture2D;
     class Uniform;
 }
 
@@ -82,17 +81,10 @@ namespace SceneUtil
     /// frame's light list is complete and the uniforms are safe to write ahead of the draw thread.
     /// Uniforms are double buffered per traversal parity for the same reason the light manager's own
     /// state is: one buffer may still be in use by the previous frame's draw traversal.
-    /// @par The probe values reach the shaders as a uniform array on desktop, where the shader profile
-    /// can index one at runtime. Android's legacy profile cannot, and its GLES2 drivers cannot be relied
-    /// on for float textures, so there the same values are also packed into a plain 8-bit texture that
-    /// the shaders sample at a computed position.
     class GlobalIlluminationManager
     {
     public:
-        /// @param probeTextureUnit The texture unit to bind the probe texture to. Pass a negative value
-        /// (the default) to skip the texture, as on desktop.
-        explicit GlobalIlluminationManager(
-            const GISettings& settings = GISettings{}, int probeTextureUnit = -1);
+        explicit GlobalIlluminationManager(const GISettings& settings = GISettings{});
 
         /// Adds the uniforms to a state set. Call once, for each buffer, before the first frame.
         void setUpStateSet(osg::StateSet& stateset, size_t frame) const;
@@ -111,10 +103,6 @@ namespace SceneUtil
 
         const GISettings& getSettings() const { return mSettings; }
 
-        /// Scale applied to a probe's light before it is stored in the 8-bit texture. The shaders
-        /// divide by the same value after reading it. Must match GI_TEXEL_SCALE in the shader.
-        static constexpr float sTextureScale = 64.f;
-
     private:
         void upload(size_t frame);
 
@@ -126,11 +114,6 @@ namespace SceneUtil
         std::array<osg::ref_ptr<osg::Uniform>, 2> mGridSizeUniform;
         std::array<osg::ref_ptr<osg::Uniform>, 2> mCellSizeVecUniform;
         std::array<osg::ref_ptr<osg::Uniform>, 2> mInverseViewUniform;
-        // Only created when a texture unit is supplied, as on Android.
-        int mProbeTextureUnit = -1;
-        std::array<osg::ref_ptr<osg::Texture2D>, 2> mProbeTexture;
-        osg::ref_ptr<osg::Uniform> mProbeTextureUniform;
-        std::vector<unsigned char> mProbeBytes;
         std::array<size_t, 2> mLastFrame = { 0, 0 };
         bool mNeedsFullRefresh = true;
     };
