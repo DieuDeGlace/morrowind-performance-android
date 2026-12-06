@@ -53,9 +53,9 @@ set(LUAJIT_VERSION 505e2c03de35e2718eef0d2d3660712e06dadf1f)
 set(LUAJIT_HASH SHA256=409f7fe570d3c16558e594421c47bdd130238323c9d6fd6c83dedd2aaeb082a8)
 
 # OpenMW 0.53 Android performance engine, including the current mobile compatibility patches.
-set(OPENMW_VERSION f73ce409c632809c1062022c398094ca0e4392cb)
+set(OPENMW_VERSION 15d28db836022c9044504f7b8e156b24d80869d0)
 # Verify the immutable performance engine archive before compiling.
-set(OPENMW_HASH SHA256=4ca3fb6cf469eef6eac1036aebcb795ea90eba63e4c4d111d878a65f572d86bb)
+set(OPENMW_HASH SHA256=2d4faae9c9ed8ef108b4025676734d003f767d667394a045cfc02a07b2e0702a)
 
 # https://github.com/unicode-org/icu/
 set(LIBICU_VERSION 70-1)
