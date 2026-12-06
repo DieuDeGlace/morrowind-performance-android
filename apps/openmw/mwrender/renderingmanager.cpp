@@ -135,7 +135,7 @@ namespace
                     Settings::shaders().mMaximumLightDistance, Settings::shaders().mLightFadeStart);
 
                 if (Settings::shaders().mGlobalIllumination)
-                    lm->enableGlobalIllumination(SceneUtil::GISettings{}, mGlobalIlluminationTextureUnit);
+                    lm->enableGlobalIllumination(SceneUtil::GISettings{});
                 else
                     lm->disableGlobalIllumination();
 
@@ -146,13 +146,8 @@ namespace
 
         void setDoThreadUnsafeOps(bool doThreadUnsafeOps) { mDoThreadUnsafeOps = doThreadUnsafeOps; }
 
-        // The texture unit the ambient bounce grid samples its probes from. Set before the visitor
-        // is run, because this class cannot see the renderer that owns the reservation.
-        void setGlobalIlluminationTextureUnit(int unit) { mGlobalIlluminationTextureUnit = unit; }
-
     private:
         bool mDoThreadUnsafeOps = false;
-        int mGlobalIlluminationTextureUnit = -1;
     };
 
     unsigned int getIndoorShadowCastingMask()
@@ -261,16 +256,10 @@ namespace MWRender
         // Sync clustered lighting setting so it's more intuitive when viewed in the in-game setting panel
         Settings::shaders().mClusteredLighting.set(sceneRoot->getClusteredLighting());
 
-        // Reserve the texture unit the ambient bounce grid samples its probes from. Android's shader
-        // profile cannot index a uniform array at runtime, so the probes go to the shaders as a small
-        // texture instead; reserving here keeps the unit clear of every other global texture.
-        mGlobalIlluminationTextureUnit = mResourceSystem->getSceneManager()->getShaderManager().reserveGlobalTextureUnits(
-            Shader::ShaderManager::Slot::GlobalIlluminationProbes);
-
         // The ambient bounce grid is off by default; turn it on now if the settings ask for it, so
         // its uniforms are part of the scene before the first frame is compiled.
         if (Settings::shaders().mGlobalIllumination)
-            sceneRoot->enableGlobalIllumination(SceneUtil::GISettings{}, mGlobalIlluminationTextureUnit);
+            sceneRoot->enableGlobalIllumination(SceneUtil::GISettings{});
 
         sceneRoot->setLightingMask(Mask_Lighting);
         mSceneRoot = sceneRoot;
@@ -1647,7 +1636,6 @@ namespace MWRender
                     configureAmbient(*MWMechanics::getPlayer().getCell()->getCell());
 
                 LightManagerUpdateVisitor visitor;
-                visitor.setGlobalIlluminationTextureUnit(mGlobalIlluminationTextureUnit);
                 bool lightManagersUpdated = false;
 
                 if (it->second == "max lights" || it->second == "clustered lighting"
