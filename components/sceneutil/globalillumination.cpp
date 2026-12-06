@@ -3,9 +3,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include <osg/Image>
-#include <osg/Texture2D>
-
 #include "lightmanager.hpp"
 
 namespace SceneUtil
@@ -175,7 +172,7 @@ namespace SceneUtil
         return c0 * (1 - tz) + c1 * tz;
     }
 
-    GlobalIlluminationManager::GlobalIlluminationManager(const GISettings& settings, int probeTextureUnit)
+    GlobalIlluminationManager::GlobalIlluminationManager(const GISettings& settings)
         : mSettings(settings)
         , mGrid(settings)
     {
@@ -193,25 +190,6 @@ namespace SceneUtil
             mCellSizeVecUniform[i]
                 = makeUniform("giCellSize", osg::Vec3f(mSettings.mCellSize, mSettings.mCellSize, mSettings.mCellSize));
             mInverseViewUniform[i] = new osg::Uniform("giViewToWorld", osg::Matrixf());
-
-            if (probeTextureUnit >= 0)
-            {
-                // One row, one texel per probe. The shaders read texel centres, so filtering must
-                // never blend neighbouring probes together.
-                mProbeTexture[i] = new osg::Texture2D;
-                mProbeTexture[i]->setTextureSize(static_cast<int>(mGrid.probeCount()), 1);
-                mProbeTexture[i]->setInternalFormat(GL_RGB);
-                mProbeTexture[i]->setSourceType(GL_UNSIGNED_BYTE);
-                mProbeTexture[i]->setFilter(osg::Texture2D::MIN_FILTER, osg::Texture::NEAREST);
-                mProbeTexture[i]->setFilter(osg::Texture2D::MAG_FILTER, osg::Texture::NEAREST);
-                mProbeTexture[i]->setWrap(osg::Texture2D::WRAP_S, osg::Texture::CLAMP_TO_EDGE);
-                mProbeTexture[i]->setWrap(osg::Texture2D::WRAP_T, osg::Texture::CLAMP_TO_EDGE);
-            }
-        }
-        if (probeTextureUnit >= 0)
-        {
-            mProbeTextureUnit = probeTextureUnit;
-            mProbeTextureUniform = new osg::Uniform("giProbeTex", probeTextureUnit);
         }
     }
 
@@ -223,11 +201,6 @@ namespace SceneUtil
         stateset.addUniform(mGridSizeUniform[frameId]);
         stateset.addUniform(mCellSizeVecUniform[frameId]);
         stateset.addUniform(mInverseViewUniform[frameId]);
-        if (mProbeTexture[frameId])
-        {
-            stateset.addUniform(mProbeTextureUniform);
-            stateset.setTextureAttribute(mProbeTextureUnit, mProbeTexture[frameId]);
-        }
     }
 
     void GlobalIlluminationManager::update(size_t frame, const osg::Vec3f& eyePos, const osg::Vec4f& sunColor,
@@ -271,26 +244,6 @@ namespace SceneUtil
         mProbesUniform[frameId]->setArray(new osg::FloatArray(
             static_cast<unsigned int>(mProbeData.size()), static_cast<const float*>(mProbeData.data())));
         mOriginUniform[frameId]->set(mGrid.getOrigin());
-
-        if (mProbeTexture[frameId])
-        {
-            // Each probe's light is scaled into a byte per colour. Bounce light is soft and subtle, so
-            // 256 levels are enough, and plain 8-bit textures work on every GLES2 device.
-            mProbeBytes.resize(mProbeData.size());
-            for (size_t i = 0; i < mProbeData.size(); ++i)
-            {
-                const float scaled = std::clamp(mProbeData[i] * sTextureScale, 0.f, 255.f);
-                mProbeBytes[i] = static_cast<unsigned char>(scaled + 0.5f);
-            }
-            // The image copies the buffer, so mProbeBytes is free to be refilled next frame.
-            osg::ref_ptr<osg::Image> image = new osg::Image;
-            image->setImage(static_cast<int>(mGrid.probeCount()), 1, 1, GL_RGB, GL_RGB, GL_UNSIGNED_BYTE,
-                mProbeBytes.data(), osg::Image::NO_DELETE);
-            mProbeTexture[frameId]->setImage(image);
-            // A replaced image does not mark the texture dirty by itself, so the GPU copy would
-            // otherwise keep the first frame's values.
-            mProbeTexture[frameId]->dirtyTextureObject();
-        }
     }
 
     void GlobalIlluminationManager::clear()
