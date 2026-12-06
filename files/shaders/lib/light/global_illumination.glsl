@@ -8,31 +8,19 @@
 // indirect bounce: it does not trace rays, so it cannot tell that a wall stands between a probe and a
 // light.
 //
-// The probes live in a single-row texture, giProbeTex, with one texel per probe holding its rgb
-// irradiance as three bytes scaled by GI_TEXEL_SCALE. A texture fetch is used instead of a uniform
-// array because the legacy shader profile cannot index an array with a value computed at runtime,
-// while every profile can sample a texture at a computed position. The lattice is indexed the same
-// way the grid was built:
-// index = x + y * giGridSize.x + z * giGridSize.x * giGridSize.y.
+// giProbes holds one rgb irradiance per probe as three consecutive floats, indexed the same way the
+// grid was built: index = x + y * giGridSize.x + z * giGridSize.x * giGridSize.y.
 // giOrigin is the world-space position of probe (0, 0, 0).
 
-// Must match GlobalIlluminationManager::sTextureScale.
-#define GI_TEXEL_SCALE 64.0
-
-uniform sampler2D giProbeTex;
 uniform mat4 giViewToWorld;
+uniform float giProbes[@giProbeCount];
 uniform vec3 giOrigin;
 uniform vec3 giGridSize;
 uniform vec3 giCellSize;
 
-// Reads one texel from the centre of its cell, so neighbouring probes never blend together. The
-// texture is filtered with nearest-neighbour, so this always returns exactly one probe.
-// The count is turned into a float before dividing: some drivers reject a float divided by an
-// integer literal.
 vec3 giProbe(float index)
 {
-    float probeCount = @giProbeCount;
-    return texture2D(giProbeTex, vec2((index + 0.5) / probeCount, 0.5)).rgb * GI_TEXEL_SCALE;
+    return vec3(giProbes[int(index * 3.0)], giProbes[int(index * 3.0) + 1], giProbes[int(index * 3.0) + 2]);
 }
 
 vec3 sampleGlobalIllumination(vec3 viewPos)
@@ -42,7 +30,7 @@ vec3 sampleGlobalIllumination(vec3 viewPos)
     vec3 lastCell = giGridSize - 1.0;
 
     // Clamp so that a surface outside the lattice takes the light of its nearest probe instead of
-    // reading past the edge of the texture, and never blend beyond the last cell of an axis.
+    // reading past the end of the array, and never blend beyond the last cell of an axis.
     vec3 cell = clamp(floor(gridPos), vec3(0.0), lastCell);
     vec3 weight = min(clamp(gridPos - cell, vec3(0.0), vec3(1.0)), lastCell - cell);
 
