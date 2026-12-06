@@ -282,9 +282,7 @@ namespace SceneUtil
         /// @par Off by default. When enabled, the light manager's cull callback refreshes a fixed
         /// number of probes per frame from this frame's light list and uploads them to the shaders.
         /// Not thread safe: stop/start viewer threading first, as with enableClustered.
-        /// @param probeTextureUnit The texture unit to bind the probe texture to, or a negative value
-        /// to send the probes as a uniform array only.
-        void enableGlobalIllumination(const GISettings& settings, int probeTextureUnit);
+        void enableGlobalIllumination(const GISettings& settings = GISettings{});
 
         /// Disables the ambient bounce grid, removing its uniforms from the scene.
         void disableGlobalIllumination();
