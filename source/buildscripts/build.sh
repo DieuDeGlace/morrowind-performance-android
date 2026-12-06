@@ -248,7 +248,7 @@ if [[ $DEPLOY_RESOURCES = "true" ]]; then
 	# packaging a stale pre-0.51 libopenmw.so after this upgrade.
 	cat > "$DST/openmw/openmw-engine-version.txt" <<'EOF'
 OpenMW 0.53.0 Android
-commit=f73ce409c632809c1062022c398094ca0e4392cb
+commit=15d28db836022c9044504f7b8e156b24d80869d0
 EOF
 
 	# licensing info
