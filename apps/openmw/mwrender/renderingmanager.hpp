@@ -406,7 +406,6 @@ namespace MWRender
         bool mJitterApplied = false;
         const MWWorld::GroundcoverStore& mGroundCoverStore;
         std::map<std::string, std::string> mAppliedShadowDefines;
-        int mGlobalIlluminationTextureUnit = -1;
 
         void operator=(const RenderingManager&);
         RenderingManager(const RenderingManager&);
