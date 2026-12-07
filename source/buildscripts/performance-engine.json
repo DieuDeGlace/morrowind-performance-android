@@ -1,6 +1,6 @@
 {
-  "engine_commit": "15d28db836022c9044504f7b8e156b24d80869d0",
-  "engine_archive_sha256": "107ebead6332ae1a64fc91ae850814d8eb2cc62d937ad00d2a5cbc949e06d341",
+  "engine_commit": "1968fcd84f96912d92db9119dc6caba74a51c331",
+  "engine_archive_sha256": "7e3a6cafeca7aec29b4fee63dc03bddce9921a52846752bca179c683ec02302b",
   "engine_repository": "DieuDeGlace/morrowind-performance-android engine-0.53",
   "engine_base": "OpenMW master c5fbd66fc",
   "engine_history_commit": "fd5f928265c3d2fbf1d3c6adc6fd0c61c30bf818",
