@@ -21,6 +21,10 @@
 #include <components/misc/strings/conversion.hpp>
 #include <components/misc/strings/lower.hpp>
 
+#ifdef __ANDROID__
+#include <cstdio>
+#endif
+
 #ifdef _WIN32
 #include <components/crashcatcher/windowscrashcatcher.hpp>
 #include <components/files/conversion.hpp>
@@ -106,6 +110,11 @@ namespace Debug
         logListener = std::move(listener);
     }
 
+#ifdef __ANDROID__
+    // Set once logging starts, when the shader dump is switched on. Read for every log line, never written again.
+    static bool sFlushShaderDump = false;
+#endif
+
     namespace
     {
         class DebugOutputBase : public boost::iostreams::sink
@@ -115,6 +124,12 @@ namespace Debug
             {
                 if (size <= 0)
                     return size;
+#ifdef __ANDROID__
+                // GL4ES prints a shader it could not compile with printf. When that output is kept in a file, push it
+                // out of the C library's buffer here, so a crash right after a failed compile cannot lose it.
+                if (sFlushShaderDump)
+                    std::fflush(stdout);
+#endif
                 std::string_view msg{ str, static_cast<size_t>(size) };
 
                 // Skip debug level marker
@@ -417,6 +432,16 @@ namespace Debug
 
         std::cout.rdbuf(&standardOut);
         std::cerr.rdbuf(&standardErr);
+#endif
+
+#ifdef __ANDROID__
+        // GL4ES prints a shader it could not compile with printf, which goes to the process's stdout and is lost on
+        // Android. When its logging switch is set, keep that output in a file beside the engine's log.
+        if (std::getenv("LIBGL_LOGSHADERERROR") != nullptr)
+        {
+            sFlushShaderDump = freopen(Files::pathToUnicodeString(logDir / "shader-dump.log").c_str(), "w", stdout)
+                != nullptr;
+        }
 #endif
 
 #ifdef _WIN32
