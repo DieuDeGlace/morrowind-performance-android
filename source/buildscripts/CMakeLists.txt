@@ -53,7 +53,7 @@ set(LUAJIT_VERSION 505e2c03de35e2718eef0d2d3660712e06dadf1f)
 set(LUAJIT_HASH SHA256=409f7fe570d3c16558e594421c47bdd130238323c9d6fd6c83dedd2aaeb082a8)
 
 # OpenMW 0.53 Android performance engine, including the current mobile compatibility patches.
-set(OPENMW_VERSION 5edb46ab8c)
+set(OPENMW_VERSION 5edb46ab8cea330af466f5002f141e6ee6c66a12)
 # Verify the immutable performance engine archive before compiling.
 set(OPENMW_HASH SHA256=fc844fde5820776bd711a4ed9ee7869e81a2d275afeb9a38980ed2156273abf4)
 
