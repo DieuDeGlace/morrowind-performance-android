@@ -343,7 +343,7 @@ void MWState::StateManager::saveGame(std::string_view description, const Slot* s
                 Files::pathToUnicodeString(temporaryPath), std::generic_category().message(errno)));
 
         // MSVC copies a streambuf byte by byte, and one huge write can be slow on Windows, so write in chunks
-        const std::string_view data = stream.view();
+        const std::string data = stream.str();
         constexpr std::size_t chunkSize = 256 * 1024;
         for (std::size_t offset = 0; offset < data.size() && filestream; offset += chunkSize)
         {
