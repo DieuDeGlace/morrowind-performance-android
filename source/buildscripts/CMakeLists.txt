@@ -167,7 +167,7 @@ set(libicu_flags
         --disable-samples
         --disable-icuio
         --disable-extras
-        --with-cross-build=${CMAKE_SOURCE_DIR}/build/icu-host-build)
+        --with-cross-build=${CMAKE_SOURCE_DIR}/build/icu-host-build/icu-cross-build)
 
 ExternalProject_Add(libicu
         URL https://github.com/unicode-org/icu/archive/refs/tags/release-${LIBICU_VERSION}.zip
