@@ -1,8 +1,8 @@
 {
-  "engine_commit": "65b7df06881bfb63133ec70ca4127883fce0cf7e",
-  "engine_archive_sha256": "ed7a9059caa248831233e73138436ec9d8b5bfec0a175bdadf225cb1c7ee1586",
+  "engine_commit": "231c1bd820ce834456c408a3f75497232233a77b",
+  "engine_archive_sha256": "0359e3a4ae6cca3de60aadc2c6d78b397c47de25ec5d7261ec87745c71d24dbd",
   "engine_repository": "DieuDeGlace/morrowind-performance-android merge/upstream-latest-android",
-  "engine_base": "OpenMW master 14494349d01be8e809ef58c27fb570a9a6d4dd53",
+  "engine_base": "OpenMW master 605678df0169bf8d2568f9a77a7df5eab9846214",
   "engine_history_commit": "e77d6b83c890ab888294560aba81adcc9c7a1cd0",
   "previous_android_engine_commit": "03f178725fecb69156061fa6eea27fbabff0b553",
   "performance_source_commit": "fefb35e4a51c98da305c2b6031af34666973d84f",
